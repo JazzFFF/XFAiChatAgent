@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>07 高级流程合集 · XFAiChatAgent</title>
+  <link rel="stylesheet" href="./shell.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <div class="brand"><span class="brand-mark"></span> XFAi Chat</div>
+      <div class="menu-item open">会话
+        <div class="menu-dropdown">
+          <button>从此处分支…</button>
+          <button>生成总结…</button>
+          <div class="sep"></div>
+          <button>导出 PDF…</button>
+          <button>导出 Word…</button>
+        </div>
+      </div>
+      <div class="menubar-right">V3 扩展屏</div>
+    </header>
+    <div class="pinbar">
+      <button class="pin primary">导出</button>
+      <button class="pin">分支</button>
+      <button class="pin">语音</button>
+      <button class="pin">网页搜索</button>
+      <span class="spacer"></span>
+      <a class="pin" href="./index.html">总览</a>
+    </div>
+    <div class="workspace no-inspector">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">聊天</div>
+          <a class="nav-item" href="./01-main-chat.html"><span class="ico">💬</span>全部会话</a>
+          <a class="nav-item active" href="./07-advanced-flows.html"><span class="ico">⎇</span>分支与导出</a>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1>高级流程合集</h1>
+            <p class="sub">导出 · 对话分支 · 语音/搜索入口（P1 能力视觉占位，控件需可见）。</p>
+          </div>
+        </header>
+        <div class="content">
+          <div class="ms-row">
+            <section class="ms-step">
+              <h2>导出向导</h2>
+              <p class="hint">范围 → 格式 → 预览 → 保存</p>
+              <div class="field">
+                <label>范围</label>
+                <select><option>整段会话</option><option>勾选消息</option><option>自某条分支起</option></select>
+              </div>
+              <div class="field">
+                <label>格式</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn primary">Markdown</button>
+                  <button class="btn">PDF <span class="tag-later">P1</span></button>
+                  <button class="btn">Word <span class="tag-later">P1</span></button>
+                </div>
+              </div>
+              <button class="btn primary" style="margin-top:8px">下一步：预览</button>
+            </section>
+            <section class="ms-step">
+              <h2>对话分支</h2>
+              <p class="hint">从助手第 2 条回复处分叉</p>
+              <div style="font-family:var(--font-mono);font-size:12px;background:var(--bg);padding:12px;border-radius:8px;border:1px solid var(--border)">
+                main ──●──●──●<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ branch/评审加严 ──●──●
+              </div>
+              <button class="btn" style="margin-top:12px">从此消息创建分支</button>
+            </section>
+          </div>
+          <section class="ms-step">
+            <h2>多模态 / 语音 / 搜索入口</h2>
+            <div class="toolbar">
+              <button class="btn">📎 文档上传</button>
+              <button class="btn">🖼 视觉理解</button>
+              <button class="btn">🔍 网页搜索</button>
+              <button class="btn">🎤 语音输入</button>
+              <button class="btn">🔊 朗读</button>
+              <button class="btn">✨ 提问向导</button>
+              <button class="btn">📝 会话总结</button>
+            </div>
+            <div class="callout warn">以上为 V3 必画入口；实现分期见需求 P1/P2，禁止在 P0 验收里假装已交付。</div>
+          </section>
+          <section class="ms-step">
+            <h2>ChatGPT 迁移 / 备份同步</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn">导入 ChatGPT 导出包…</button>
+              <button class="btn">备份到文件…</button>
+              <button class="btn">从备份恢复…</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

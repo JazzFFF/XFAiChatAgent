@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>08 团队白标示意 · XFAiChatAgent</title>
+  <link rel="stylesheet" href="./shell.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <div class="brand"><span class="brand-mark"></span> Acme AI Desk <span class="tag-later">白标</span></div>
+      <div class="menu-item">管理</div>
+      <div class="menubar-right">产品线 B · 路线图示意 · 非本期 P0</div>
+    </header>
+    <div class="pinbar">
+      <button class="pin primary">邀请成员</button>
+      <button class="pin">共享提示库</button>
+      <span class="spacer"></span>
+      <a class="pin" href="./index.html">总览</a>
+    </div>
+    <div class="workspace no-inspector">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">团队</div>
+          <a class="nav-item active" href="#"><span class="ico">👥</span>成员与 ACL</a>
+          <a class="nav-item" href="#"><span class="ico">📜</span>共享提示库</a>
+          <a class="nav-item" href="#"><span class="ico">🎭</span>共享角色</a>
+          <a class="nav-item" href="#"><span class="ico">🔗</span>内部数据连接</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">个人版</div>
+          <a class="nav-item" href="./01-main-chat.html"><span class="ico">💬</span>返回个人壳</a>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1>成员与访问控制</h1>
+            <p class="sub">自托管白标 · 用户管理 · ACL。本屏仅视觉示意，实现进路线图。</p>
+          </div>
+        </header>
+        <div class="content">
+          <div class="callout warn">愿景已收；本期个人版 P0 不交付账号体系。此屏用于 V3 IA 对齐，避免上线时信息架构断层。</div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th class="num">#</th>
+                  <th class="sortable sorted">成员</th>
+                  <th>角色</th>
+                  <th>提示库</th>
+                  <th>模型配额</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">1</td><td>admin@acme</td><td>所有者</td><td>全部</td><td>不限</td><td class="ops"><button>编辑</button></td></tr>
+                <tr><td class="num">2</td><td>editor@acme</td><td>编辑</td><td>共享集 A</td><td>日 200</td><td class="ops"><button>编辑</button></td></tr>
+                <tr><td class="num">3</td><td>viewer@acme</td><td>只读</td><td>共享集 A</td><td>日 20</td><td class="ops"><button>编辑</button></td></tr>
+                <tr><td class="num">4</td><td>ops@acme</td><td>运维</td><td>无</td><td>—</td><td class="ops"><button>编辑</button></td></tr>
+                <tr><td class="num">5</td><td>guest@partner</td><td>访客</td><td>演示集</td><td>日 5</td><td class="ops"><button>编辑</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

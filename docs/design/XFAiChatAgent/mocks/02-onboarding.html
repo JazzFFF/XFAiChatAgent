@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>02 首次引导 · XFAiChatAgent</title>
+  <link rel="stylesheet" href="./shell.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <div class="brand"><span class="brand-mark"></span> XFAi Chat</div>
+      <div class="menu-item">文件</div>
+      <div class="menu-item">帮助</div>
+      <div class="menubar-right">首次运行</div>
+    </header>
+    <div class="pinbar">
+      <button class="pin primary" disabled>＋ 新会话</button>
+      <span class="spacer"></span>
+      <button class="pin">中 / EN</button>
+    </div>
+    <div class="workspace no-inspector">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">聊天</div>
+          <a class="nav-item" href="./01-main-chat.html"><span class="ico">💬</span>全部会话</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">模型与插件</div>
+          <a class="nav-item active" href="./03-model-setup.html"><span class="ico">🔌</span>模型连接</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">设置</div>
+          <a class="nav-item" href="./05-settings.html"><span class="ico">⚙</span>通用设置</a>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="content">
+          <div class="hero-empty">
+            <div class="brand-mark" style="width:40px;height:40px;margin:0 auto 16px;border-radius:12px"></div>
+            <h1>先连接一个模型</h1>
+            <p>本机保存会话与密钥。对话内容只会发往你配置的 API 或本地 Ollama。</p>
+            <ul class="steps">
+              <li><span class="n">1</span><div><strong>选择供应商</strong><br /><span style="color:var(--text-secondary);font-size:13px">OpenAI 兼容 / 国内常用 / OpenRouter / Ollama</span></div></li>
+              <li><span class="n">2</span><div><strong>填入 API Key</strong><br /><span style="color:var(--text-secondary);font-size:13px">加密存储；界面仅显示掩码。附获取 Key 链接。</span></div></li>
+              <li><span class="n">3</span><div><strong>测试连通</strong><br /><span style="color:var(--text-secondary);font-size:13px">成功后再进入聊天，避免半配置状态。</span></div></li>
+            </ul>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+              <a class="btn primary" href="./03-model-setup.html">开始配置模型</a>
+              <a class="btn" href="./01-main-chat.html">稍后再说（只读浏览）</a>
+            </div>
+            <p style="margin:20px 0 0;font-size:12px;color:var(--text-muted)">空态：尚无会话 · 发送将被拦截并带回此引导</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <p style="position:fixed;bottom:8px;left:12px;font-size:11px;margin:0"><a href="./index.html">← mocks 总览</a></p>
+</body>
+</html>

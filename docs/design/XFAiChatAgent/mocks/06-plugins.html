@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>06 插件中心 · XFAiChatAgent</title>
+  <link rel="stylesheet" href="./shell.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <div class="brand"><span class="brand-mark"></span> XFAi Chat</div>
+      <div class="menu-item open">插件
+        <div class="menu-dropdown">
+          <button>从本地加载…</button>
+          <button>开发者文档</button>
+          <div class="sep"></div>
+          <button>全部停用</button>
+        </div>
+      </div>
+      <div class="menubar-right">对齐 TypingMind 插件体验 · P1</div>
+    </header>
+    <div class="pinbar">
+      <button class="pin primary">加载插件</button>
+      <button class="pin">刷新</button>
+      <span class="spacer"></span>
+      <a class="pin" href="./index.html">总览</a>
+    </div>
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">模型与插件</div>
+          <a class="nav-item" href="./03-model-setup.html"><span class="ico">🔌</span>模型连接</a>
+          <a class="nav-item active" href="./06-plugins.html"><span class="ico">🧩</span>插件中心</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">聊天</div>
+          <a class="nav-item" href="./01-main-chat.html"><span class="ico">💬</span>全部会话</a>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1>插件中心</h1>
+            <p class="sub">自研/本地加载 · 权限声明 · 会话内调用。体验对齐 TypingMind（P1 深做）。</p>
+          </div>
+        </header>
+        <div class="content">
+          <div class="toolbar">
+            <div class="search"><span>⌕</span><input placeholder="搜索插件…" /></div>
+            <div class="view-toggle"><button class="active">表格</button><button>卡片</button></div>
+            <button class="btn">列设置</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th style="width:36px"><input type="checkbox" /></th>
+                  <th class="num">#</th>
+                  <th class="sortable sorted">名称</th>
+                  <th>权限</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td class="num">1</td>
+                  <td>网页搜索</td>
+                  <td>网络</td>
+                  <td><span class="chip">已启用</span></td>
+                  <td class="ops"><button>配置</button><button>停用</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td class="num">2</td>
+                  <td>DALL·E 绘图</td>
+                  <td>网络 · 图像</td>
+                  <td>未启用</td>
+                  <td class="ops"><button>启用</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td class="num">3</td>
+                  <td>本地文件摘要</td>
+                  <td>读文件</td>
+                  <td><span class="chip">已启用</span></td>
+                  <td class="ops"><button>配置</button><button>停用</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td class="num">4</td>
+                  <td>计算器</td>
+                  <td>无</td>
+                  <td><span class="chip">已启用</span></td>
+                  <td class="ops"><button>配置</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td class="num">5</td>
+                  <td>自定义：内部 Wiki</td>
+                  <td>网络 · 鉴权</td>
+                  <td>未启用</td>
+                  <td class="ops"><button>启用</button></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <span>共 5 条</span>
+              <div class="pages"><button class="active">1</button></div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <aside class="inspector">
+        <div class="inspector-tabs">
+          <button class="active">权限</button>
+          <button>配置</button>
+          <button>日志</button>
+        </div>
+        <div class="inspector-body">
+          <h3>网页搜索</h3>
+          <p style="font-size:13px;color:var(--text-secondary)">会话中可被模型以 tool 调用。结果以引用卡片回写。</p>
+          <div class="field"><label>每日限额</label><input value="50" /></div>
+          <div class="callout warn">首次启用需用户确认权限，禁止静默提权。</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

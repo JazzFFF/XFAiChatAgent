@@ -1,0 +1,42 @@
+[package]
+name = "xfai-chat-agent"
+version = "0.1.0"
+description = "XFAi multi-model chat desktop client"
+authors = ["you"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "xfai_chat_agent_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2.0.19"
+tauri-plugin-http = "2.5.9"
+tauri-plugin-dialog = "2.7.2"
+tauri-plugin-fs = "2.5.1"
+rusqlite = { version = "0.40.1", features = ["bundled"] }
+uuid = { version = "1.24.0", features = ["v4"] }
+keyring = "4.1.5"
+aes-gcm = "0.11.0"
+rand = "0.10.2"
+sha2 = "0.11.0"
+hex = "0.4.3"
+base64 = "0.22.1"
+zeroize = { version = "1.9.0", features = ["std"] }
+reqwest = { version = "0.13.4", default-features = false, features = ["rustls", "json", "stream", "multipart"] }
+futures-util = "0.3.33"
+tokio-util = { version = "0.7.19", features = ["rt"] }
+tokio = { version = "1.53.1", features = ["macros", "rt", "sync", "time", "net"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+
+

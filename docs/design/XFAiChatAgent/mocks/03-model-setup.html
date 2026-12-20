@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>03 模型连接 · XFAiChatAgent</title>
+  <link rel="stylesheet" href="./shell.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <div class="brand"><span class="brand-mark"></span> XFAi Chat</div>
+      <div class="menu-item open">模型
+        <div class="menu-dropdown">
+          <button>测试连通</button>
+          <button>刷新模型列表</button>
+          <div class="sep"></div>
+          <button>清除当前密钥…</button>
+        </div>
+      </div>
+      <div class="menu-item">帮助</div>
+      <div class="menubar-right">modelConnectionUI: full</div>
+    </header>
+    <div class="pinbar">
+      <button class="pin primary">保存</button>
+      <button class="pin">测试连通</button>
+      <button class="pin">刷新列表</button>
+      <span class="spacer"></span>
+      <a class="pin" href="./index.html">总览</a>
+    </div>
+    <div class="workspace no-inspector">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">聊天</div>
+          <a class="nav-item" href="./01-main-chat.html"><span class="ico">💬</span>全部会话</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">模型与插件</div>
+          <a class="nav-item active" href="./03-model-setup.html"><span class="ico">🔌</span>模型连接</a>
+          <a class="nav-item" href="./06-plugins.html"><span class="ico">🧩</span>插件中心</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">设置</div>
+          <a class="nav-item" href="./05-settings.html"><span class="ico">⚙</span>通用设置</a>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1>模型连接</h1>
+            <p class="sub">三步：连接供应商 → 确认当前模型 → 从推荐/目录挑选。密钥不明文回显。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn danger">清除 Key</button>
+            <button class="btn">获取 API Key ↗</button>
+          </div>
+        </header>
+        <div class="content">
+          <div class="ms-page">
+            <section class="ms-step">
+              <h2>① 连接</h2>
+              <p class="hint">多厂商切换；高级可改 Base URL 与超时。</p>
+              <div class="ms-row">
+                <div class="field">
+                  <label>供应商</label>
+                  <div class="select-demo" style="width:100%">
+                    <button class="btn trigger" style="width:100%">DeepSeek（国内） ▾</button>
+                    <div class="select-panel">
+                      <button class="opt">OpenAI</button>
+                      <button class="opt">Anthropic Claude</button>
+                      <button class="opt selected">DeepSeek（国内）</button>
+                      <button class="opt">OpenRouter</button>
+                      <button class="opt">Ollama（本地）</button>
+                      <button class="opt">自定义 OpenAI 兼容</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>请求超时（秒）</label>
+                  <input type="number" value="120" />
+                </div>
+              </div>
+              <div class="field">
+                <label>API Key（已保存 · 掩码）</label>
+                <input class="mask" value="sk-••••••••••••••••7a2f" readonly />
+              </div>
+              <div class="field">
+                <label>Base URL</label>
+                <input value="https://api.deepseek.com/v1" />
+              </div>
+              <div class="callout ok">最近测通：成功 · 2026-07-23 16:02 · 延迟 312ms</div>
+            </section>
+
+            <section class="ms-step">
+              <h2>② 当前模型</h2>
+              <p class="hint">可手改完整 model ID；与会话切换联动。</p>
+              <div class="field">
+                <label>Model ID</label>
+                <input list="models" value="deepseek-chat" />
+                <datalist id="models">
+                  <option value="deepseek-chat"></option>
+                  <option value="deepseek-reasoner"></option>
+                </datalist>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <span class="chip">对话</span>
+                <span class="chip">工具调用</span>
+                <span class="chip">128k 上下文</span>
+              </div>
+            </section>
+
+            <section class="ms-step">
+              <h2>③ 挑选</h2>
+              <p class="hint">先推荐卡，再打开完整目录（搜索 / 能力筛选）。</p>
+              <div class="rec-grid">
+                <div class="rec-card selected"><strong>deepseek-chat</strong><span style="font-size:12px;color:var(--text-secondary)">均衡对话 · 推荐日常</span></div>
+                <div class="rec-card"><strong>deepseek-reasoner</strong><span style="font-size:12px;color:var(--text-secondary)">更强推理 · 较慢</span></div>
+                <div class="rec-card"><strong>gpt-4o-mini</strong><span style="font-size:12px;color:var(--text-secondary)">需切换至 OpenAI</span></div>
+              </div>
+              <details open style="margin-top:16px">
+                <summary style="cursor:pointer;font-weight:500;margin-bottom:8px">打开完整目录</summary>
+                <div class="toolbar">
+                  <div class="search"><span>⌕</span><input placeholder="搜索模型名 / 能力…" /></div>
+                  <button class="btn">能力筛选</button>
+                  <button class="btn">刷新列表</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data">
+                    <thead>
+                      <tr>
+                        <th class="num">#</th>
+                        <th class="sortable sorted">模型 ID</th>
+                        <th>能力</th>
+                        <th>上下文</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="num">1</td><td><code>deepseek-chat</code></td><td>对话 · 工具</td><td>128k</td><td class="ops"><button>选用</button></td></tr>
+                      <tr><td class="num">2</td><td><code>deepseek-reasoner</code></td><td>推理</td><td>64k</td><td class="ops"><button>选用</button></td></tr>
+                      <tr><td class="num">3</td><td><code>llama3.1:8b</code></td><td>本地</td><td>—</td><td class="ops"><button>选用</button></td></tr>
+                      <tr><td class="num">4</td><td><code>claude-sonnet-4</code></td><td>对话 · 视觉</td><td>200k</td><td class="ops"><button>选用</button></td></tr>
+                      <tr><td class="num">5</td><td><code>gemini-2.0-flash</code></td><td>对话 · 多模态</td><td>1M</td><td class="ops"><button>选用</button></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </section>
+
+            <div class="sticky-footer">
+              <button class="btn danger">清除 Key</button>
+              <button class="btn">测试连通</button>
+              <button class="btn primary">保存并返回聊天</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

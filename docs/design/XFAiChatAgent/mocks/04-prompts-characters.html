@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>04 提示词与角色 · XFAiChatAgent</title>
+  <link rel="stylesheet" href="./shell.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <div class="brand"><span class="brand-mark"></span> XFAi Chat</div>
+      <div class="menu-item open">编辑
+        <div class="menu-dropdown">
+          <button>新建提示词</button>
+          <button>新建角色</button>
+          <div class="sep"></div>
+          <button>导入 JSON…</button>
+          <button>导出所选…</button>
+        </div>
+      </div>
+      <div class="menubar-right">列表能力：全套</div>
+    </header>
+    <div class="pinbar">
+      <button class="pin primary">＋ 新建提示词</button>
+      <button class="pin">＋ 新建角色</button>
+      <button class="pin">导入</button>
+      <span class="spacer"></span>
+      <a class="pin" href="./index.html">总览</a>
+    </div>
+    <div class="workspace no-inspector">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">提示与角色</div>
+          <a class="nav-item active" href="./04-prompts-characters.html"><span class="ico">📜</span>提示词库</a>
+          <a class="nav-item" href="#chars"><span class="ico">🎭</span>AI 角色</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">聊天</div>
+          <a class="nav-item" href="./01-main-chat.html"><span class="ico">💬</span>全部会话</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">设置</div>
+          <a class="nav-item" href="./05-settings.html"><span class="ico">⚙</span>通用设置</a>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1>提示词库</h1>
+            <p class="sub">分类 · 模板变量 · 一键插入对话。下表示范全套列表能力。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn primary">新建提示词</button>
+          </div>
+        </header>
+        <div class="content">
+          <div class="toolbar">
+            <div class="search"><span>⌕</span><input placeholder="搜索标题 / 标签 / 正文…" value="架构" /></div>
+            <button class="btn">高级筛选</button>
+            <button class="btn">列设置</button>
+            <div class="view-toggle">
+              <button class="active">表格</button>
+              <button>卡片</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <div class="batch-bar">
+              <label><input type="checkbox" checked /> 已选 2 项</label>
+              <button class="btn danger">批量删除</button>
+              <button class="btn">导出 JSON</button>
+            </div>
+            <table class="data">
+              <thead>
+                <tr>
+                  <th style="width:36px"><input type="checkbox" /></th>
+                  <th class="num">#</th>
+                  <th class="sortable sorted">标题</th>
+                  <th class="sortable">分类</th>
+                  <th>变量</th>
+                  <th class="sortable">更新</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox" checked /></td>
+                  <td class="num">1</td>
+                  <td>架构评审清单</td>
+                  <td>工程</td>
+                  <td><code>{{system}}</code></td>
+                  <td>今天</td>
+                  <td class="ops"><button>查看</button><button>编辑</button><button>删除</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" checked /></td>
+                  <td class="num">2</td>
+                  <td>会议纪要结构化</td>
+                  <td>办公</td>
+                  <td><code>{{notes}}</code></td>
+                  <td>昨天</td>
+                  <td class="ops"><button>查看</button><button>编辑</button><button>删除</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td class="num">3</td>
+                  <td>代码审查偏严</td>
+                  <td>工程</td>
+                  <td>—</td>
+                  <td>3 天前</td>
+                  <td class="ops"><button>查看</button><button>编辑</button><button>删除</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td class="num">4</td>
+                  <td>翻译：中→英技术</td>
+                  <td>语言</td>
+                  <td><code>{{text}}</code></td>
+                  <td>上周</td>
+                  <td class="ops"><button>查看</button><button>编辑</button><button>删除</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td class="num">5</td>
+                  <td>产品需求澄清提问</td>
+                  <td>产品</td>
+                  <td><code>{{feature}}</code></td>
+                  <td>上周</td>
+                  <td class="ops"><button>查看</button><button>编辑</button><button>删除</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td class="num">6</td>
+                  <td>行业：法律条款摘要</td>
+                  <td>行业包</td>
+                  <td><code>{{clause}}</code></td>
+                  <td>本月</td>
+                  <td class="ops"><button>查看</button><button>编辑</button><button>删除</button></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <span>共 48 条 · 每页 10</span>
+              <div class="pages">
+                <button>‹</button>
+                <button class="active">1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>›</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin:20px 0 12px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <strong>卡片视图示意</strong>
+              <span style="color:var(--text-secondary);font-size:13px;margin-left:8px">（表/卡切换）</span>
+            </div>
+          </div>
+          <div class="card-grid" id="chars">
+            <div class="card">
+              <h3>🎭 架构评审官</h3>
+              <p>关注边界、风险与可测试性。系统提示已绑定。</p>
+              <div style="margin-top:12px"><button class="btn">编辑角色</button></div>
+            </div>
+            <div class="card">
+              <h3>🎭 技术写作者</h3>
+              <p>输出结构化文档，默认中英术语对照。</p>
+              <div style="margin-top:12px"><button class="btn">编辑角色</button></div>
+            </div>
+            <div class="card">
+              <h3>🎭 苏格拉底教练</h3>
+              <p>少给答案，多追问澄清。</p>
+              <div style="margin-top:12px"><button class="btn">编辑角色</button></div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;padding:16px;border:1px dashed var(--border);border-radius:var(--radius);background:var(--bg-elevated)">
+            <strong>新建提示词 · 字段较少 → Modal 示意</strong>
+            <div class="ms-row" style="margin-top:12px">
+              <div class="field"><label>标题</label><input placeholder="必填" /></div>
+              <div class="field"><label>分类</label><select><option>工程</option><option>办公</option></select></div>
+            </div>
+            <div class="field"><label>正文（支持 {{变量}}）</label><textarea rows="3">请评审 {{system}} 的分层与风险…</textarea></div>
+            <div class="callout error">校验：标题不能为空</div>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              <button class="btn">取消</button>
+              <button class="btn primary">保存</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

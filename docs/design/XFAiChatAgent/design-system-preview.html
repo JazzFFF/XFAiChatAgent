@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XFAiChatAgent · Design System Preview</title>
+  <link rel="stylesheet" href="./mocks/shell.css" />
+  <style>
+    .ds { max-width: 920px; margin: 0 auto; padding: 40px 24px 64px; }
+    .ds h1 { margin: 0 0 8px; font-size: 24px; }
+    .ds .lead { color: var(--text-secondary); margin: 0 0 32px; }
+    .ds h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 32px 0 12px; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+    .swatch { width: 120px; }
+    .swatch .chip-color { height: 56px; border-radius: 10px; border: 1px solid var(--border); }
+    .swatch code { font-size: 11px; color: var(--text-secondary); }
+    .type-sample { margin-bottom: 16px; padding: 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; }
+    .ruler { display: flex; flex-direction: column; gap: 8px; }
+    .ruler .bar { background: var(--accent-muted); border-left: 3px solid var(--accent); padding: 8px 12px; font-size: 12px; font-family: var(--font-mono); }
+    .comp-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  </style>
+</head>
+<body>
+  <div class="ds">
+    <h1>XFAiChatAgent Design System</h1>
+    <p class="lead">与根目录 <code>DESIGN.md</code> / <code>mocks/tokens.css</code> 同步 · Accent <strong>#0F766E</strong></p>
+
+    <h2>1. Color palette</h2>
+    <div class="swatches">
+      <div class="swatch"><div class="chip-color" style="background:#F4F6F8"></div><div>Background</div><code>#F4F6F8</code></div>
+      <div class="swatch"><div class="chip-color" style="background:#FFFFFF"></div><div>Surface</div><code>#FFFFFF</code></div>
+      <div class="swatch"><div class="chip-color" style="background:#1A2332"></div><div>Text</div><code>#1A2332</code></div>
+      <div class="swatch"><div class="chip-color" style="background:#5A6577"></div><div>Secondary</div><code>#5A6577</code></div>
+      <div class="swatch"><div class="chip-color" style="background:#0F766E"></div><div>Accent</div><code>#0F766E</code></div>
+      <div class="swatch"><div class="chip-color" style="background:#CCFBF1"></div><div>Accent muted</div><code>#CCFBF1</code></div>
+      <div class="swatch"><div class="chip-color" style="background:#C2410C"></div><div>Danger</div><code>#C2410C</code></div>
+      <div class="swatch"><div class="chip-color" style="background:#047857"></div><div>Success</div><code>#047857</code></div>
+    </div>
+
+    <h2>2. Typography</h2>
+    <div class="type-sample">
+      <div style="font-size:18px;font-weight:600;margin-bottom:6px">标题 · IBM Plex Sans / Noto Sans SC</div>
+      <div style="font-size:14px;line-height:1.45;margin-bottom:10px">正文：快速方便地与多模型 AI 对话，并把输出整理导出。The quick brown fox jumps over the lazy dog.</div>
+      <div style="font-family:var(--font-mono);font-size:13px;background:#0F172A;color:#E2E8F0;padding:10px;border-radius:6px;">const model = "deepseek-chat"; // IBM Plex Mono</div>
+    </div>
+
+    <h2>3. Spacing ruler</h2>
+    <div class="ruler">
+      <div class="bar" style="width:4px">4</div>
+      <div class="bar" style="width:8px">8</div>
+      <div class="bar" style="width:12px">12</div>
+      <div class="bar" style="width:16px">16</div>
+      <div class="bar" style="width:24px">24</div>
+      <div class="bar" style="width:32px">32</div>
+    </div>
+
+    <h2>4. Components</h2>
+    <div class="comp-row">
+      <button class="btn primary">Primary</button>
+      <button class="btn">Default</button>
+      <button class="btn danger">Danger</button>
+      <button class="btn ghost">Ghost</button>
+      <div class="card" style="width:240px">
+        <h3>卡片标题</h3>
+        <p>表面 + 细边框 + 轻阴影，仅用于可交互块。</p>
+      </div>
+      <div class="field" style="width:220px;margin:0">
+        <label>输入框</label>
+        <input placeholder="API Base URL" value="https://api.deepseek.com/v1" />
+      </div>
+    </div>
+
+    <p style="margin-top:40px;font-size:13px">
+      <a href="./mocks/index.html">← 返回产品 mocks</a> ·
+      <a href="../../../DESIGN.md">DESIGN.md</a>
+    </p>
+  </div>
+</body>
+</html>

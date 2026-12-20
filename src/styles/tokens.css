@@ -1,0 +1,48 @@
+/* XFAiChatAgent design tokens — Open Design 定调 2026-07-23 */
+:root {
+  --accent: #0f766e;
+  --accent-hover: #0d9488;
+  --accent-muted: #ccfbf1;
+  --accent-fg: #f0fdfa;
+
+  --bg: #f4f6f8;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eef1f4;
+  --bg-muted: #e8ecf0;
+
+  --border: #d5dbe3;
+  --border-strong: #b8c0cc;
+
+  --text: #1a2332;
+  --text-secondary: #5a6577;
+  --text-muted: #8b95a5;
+  --text-inverse: #ffffff;
+
+  --danger: #c2410c;
+  --danger-bg: #fff7ed;
+  --warning: #b45309;
+  --success: #047857;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 1px 2px rgba(26, 35, 50, 0.06);
+  --shadow: 0 4px 16px rgba(26, 35, 50, 0.08);
+
+  --font: "IBM Plex Sans", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --sidebar-w: 248px;
+  --inspector-w: 300px;
+  --sidebar-rail-w: 40px;
+  --menubar-h: 36px;
+  --pinbar-h: 44px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+}

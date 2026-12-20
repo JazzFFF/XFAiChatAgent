@@ -1,0 +1,49 @@
+# 依赖
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+target/
+
+# 构建产物
+dist/
+build/
+out/
+.next/
+*.egg-info/
+
+# 本地配置与密钥
+.env
+.env.*
+!.env.example
+*.local
+
+# 运行时数据
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+data/
+.data/
+
+# 二进制与打包产物
+*.exe
+*.dll
+*.so
+*.dylib
+*.pyd
+*.node
+*.class
+*.jar
+*.pak
+chrome-win64/
+sidecar/
+.tools/
+
+# 编辑器/系统
+.DS_Store
+Thumbs.db
+*.swp

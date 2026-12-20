@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>01 主聊天 · XFAiChatAgent</title>
+  <link rel="stylesheet" href="./shell.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <div class="brand"><span class="brand-mark"></span> XFAi Chat</div>
+      <div class="menu-item open">文件
+        <div class="menu-dropdown">
+          <button>新建会话</button>
+          <button>导入会话…</button>
+          <button>导出所选为 Markdown…</button>
+          <div class="sep"></div>
+          <button>备份数据…</button>
+        </div>
+      </div>
+      <div class="menu-item">编辑
+        <div class="menu-dropdown" style="display:none"></div>
+      </div>
+      <div class="menu-item">会话</div>
+      <div class="menu-item">模型</div>
+      <div class="menu-item">插件</div>
+      <div class="menu-item">视图</div>
+      <div class="menu-item">帮助</div>
+      <div class="menubar-right">便携版 · v0.1.0-mock</div>
+    </header>
+
+    <div class="pinbar">
+      <button class="pin primary">＋ 新会话</button>
+      <button class="pin">停止生成</button>
+      <button class="pin">导出 MD</button>
+      <button class="pin">分支</button>
+      <button class="pin">总结</button>
+      <button class="pin">插件</button>
+      <span class="spacer"></span>
+      <button class="pin">中 / EN</button>
+      <button class="pin">☾</button>
+    </div>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">聊天</div>
+          <a class="nav-item active" href="./01-main-chat.html"><span class="ico">💬</span>全部会话</a>
+          <a class="nav-item sub" href="./01-main-chat.html"><span class="ico"></span>文件夹</a>
+          <a class="nav-item" href="./07-advanced-flows.html"><span class="ico">⎇</span>分支与标签 <span class="badge">后期</span></a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">提示与角色</div>
+          <a class="nav-item" href="./04-prompts-characters.html"><span class="ico">📜</span>提示词库</a>
+          <a class="nav-item" href="./04-prompts-characters.html#chars"><span class="ico">🎭</span>AI 角色</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">模型与插件</div>
+          <a class="nav-item" href="./03-model-setup.html"><span class="ico">🔌</span>模型连接</a>
+          <a class="nav-item" href="./06-plugins.html"><span class="ico">🧩</span>插件中心</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">设置</div>
+          <a class="nav-item" href="./05-settings.html"><span class="ico">⚙</span>通用设置</a>
+          <a class="nav-item later" href="./08-team-preview.html"><span class="ico">👥</span>团队白标 <span class="badge">路线图</span></a>
+        </div>
+      </aside>
+
+      <main class="main" style="padding:0">
+        <div class="chat-layout">
+          <div class="conv-list">
+            <div class="list-tools">
+              <div class="search"><span>⌕</span><input value="架构" placeholder="搜索会话…" /></div>
+              <button class="btn" style="width:100%;justify-content:center">高级筛选</button>
+            </div>
+            <div class="folder">📁 工作</div>
+            <button class="conv-item active">
+              <div class="title">系统架构评审稿</div>
+              <div class="meta">DeepSeek · 12 分钟前 · 钉选</div>
+            </button>
+            <button class="conv-item">
+              <div class="title">API 错误排查</div>
+              <div class="meta">GPT-4o · 昨天</div>
+            </button>
+            <div class="folder">📁 学习</div>
+            <button class="conv-item">
+              <div class="title">Rust 所有权笔记</div>
+              <div class="meta">Claude · 3 天前</div>
+            </button>
+            <button class="conv-item">
+              <div class="title">提示词迭代 v3</div>
+              <div class="meta">本地 Qwen · 上周</div>
+            </button>
+            <button class="conv-item">
+              <div class="title">周报润色</div>
+              <div class="meta">Gemini · 上周</div>
+            </button>
+          </div>
+
+          <div class="chat-pane">
+            <div class="chat-top">
+              <strong style="flex:1">系统架构评审稿</strong>
+              <span class="chip">deepseek-chat</span>
+              <div class="select-demo">
+                <button class="btn trigger">切换模型 ▾</button>
+              </div>
+              <button class="btn ghost">⋯</button>
+            </div>
+            <div class="messages">
+              <div class="msg user">
+                <div class="role">你</div>
+                <div class="bubble">请用条目列出桌面 AI 聊天客户端的分层：UI、会话存储、模型适配、插件。每层给一句职责。</div>
+                <div class="actions"><button>编辑</button><button>复制</button></div>
+              </div>
+              <div class="msg assistant">
+                <div class="role">助手 · DeepSeek</div>
+                <div class="bubble">
+                  <p style="margin:0 0 8px">建议四层边界如下：</p>
+                  <ol style="margin:0;padding-left:18px">
+                    <li><strong>UI 壳</strong> — 导航、对话渲染、设置与空错态。</li>
+                    <li><strong>会话存储</strong> — SQLite 中的会话/消息/文件夹 CRUD 与检索。</li>
+                    <li><strong>模型适配</strong> — 统一 OpenAI 兼容请求、流式、参数与错误映射。</li>
+                    <li><strong>插件</strong> — 工具注册、权限与结果回写消息流。</li>
+                  </ol>
+                  <pre><code>ui → session-db → provider-adapter → plugins</code></pre>
+                </div>
+                <div class="actions"><button>复制</button><button>重新生成</button><button>导出</button></div>
+              </div>
+            </div>
+            <div class="composer">
+              <div class="composer-box">
+                <textarea placeholder="输入消息…（Enter 发送，Shift+Enter 换行）">补充：插件如何对齐 TypingMind 的加载与权限模型？</textarea>
+                <div class="composer-bar">
+                  <button class="btn ghost">📎</button>
+                  <button class="btn ghost">提示词</button>
+                  <button class="btn ghost">角色</button>
+                  <span style="flex:1;color:var(--text-muted);font-size:12px">上下文约 6.2k / 128k</span>
+                  <button class="btn">停止</button>
+                  <button class="btn primary">发送</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="inspector">
+        <div class="inspector-tabs">
+          <button class="active">上下文</button>
+          <button>参数</button>
+          <button>插件</button>
+        </div>
+        <div class="inspector-body">
+          <h3>会话</h3>
+          <div class="field"><label>标题</label><input value="系统架构评审稿" /></div>
+          <div class="field"><label>文件夹</label><select><option>工作</option><option>学习</option></select></div>
+          <div class="field"><label>角色</label><select><option>架构评审官</option><option>（无）</option></select></div>
+          <h3 style="margin-top:16px">动态上下文</h3>
+          <div class="field">
+            <label>裁剪策略</label>
+            <select><option>保留最近 N 轮 + 系统提示</option><option>摘要后继续</option></select>
+          </div>
+          <div class="callout ok">当前未超限。预计还可再发约 40 轮短消息。</div>
+          <h3>参数（示意 · 见参数页签）</h3>
+          <div class="field">
+            <label>Temperature <span style="float:right">0.7</span></label>
+            <div class="slider-row"><input type="range" min="0" max="2" step="0.1" value="0.7" /></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <p style="position:fixed;bottom:8px;left:12px;font-size:11px;color:var(--text-muted);margin:0">
+    <a href="./index.html">← mocks 总览</a>
+  </p>
+</body>
+</html>

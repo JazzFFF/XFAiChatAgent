@@ -1,0 +1,9 @@
+{
+  "id": "example_httpbin",
+  "name": "HTTPBin GET",
+  "kind": "http_get",
+  "config": {
+    "allowlist": ["httpbin.org"]
+  },
+  "enabled": false
+}

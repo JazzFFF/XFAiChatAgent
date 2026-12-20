@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>05 设置 · XFAiChatAgent</title>
+  <link rel="stylesheet" href="./shell.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <div class="brand"><span class="brand-mark"></span> XFAi Chat</div>
+      <div class="menu-item">帮助</div>
+      <div class="menubar-right">设置 · 浅色稿</div>
+    </header>
+    <div class="pinbar">
+      <button class="pin primary">保存</button>
+      <button class="pin">恢复默认</button>
+      <span class="spacer"></span>
+      <a class="pin" href="./index.html">总览</a>
+    </div>
+    <div class="workspace no-inspector">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">设置</div>
+          <a class="nav-item active" href="./05-settings.html"><span class="ico">⚙</span>通用设置</a>
+          <a class="nav-item" href="./03-model-setup.html"><span class="ico">🔌</span>模型连接</a>
+          <a class="nav-item later" href="#"><span class="ico">🌐</span>更多语种包 <span class="badge">灰态</span></a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">聊天</div>
+          <a class="nav-item" href="./01-main-chat.html"><span class="ico">💬</span>全部会话</a>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1>通用设置</h1>
+            <p class="sub">主题 · 语言 · 数据目录 · 安全。深页可从侧栏返回聊天。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn" href="./01-main-chat.html">← 返回聊天</a>
+            <button class="btn primary">保存</button>
+          </div>
+        </header>
+        <div class="content" style="max-width:720px">
+          <section class="ms-step">
+            <h2>外观与语言</h2>
+            <div class="ms-row">
+              <div class="field">
+                <label>主题</label>
+                <div class="select-demo" style="width:100%">
+                  <button class="btn trigger" style="width:100%">跟随系统 ▾</button>
+                  <div class="select-panel">
+                    <button class="opt selected">跟随系统</button>
+                    <button class="opt">浅色</button>
+                    <button class="opt">深色</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label>界面语言</label>
+                <div class="select-demo" style="width:100%">
+                  <button class="btn trigger" style="width:100%">简体中文 ▾</button>
+                  <div class="select-panel">
+                    <button class="opt selected">简体中文</button>
+                    <button class="opt">English</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ms-step">
+            <h2>数据与安全</h2>
+            <div class="field">
+              <label>数据目录（只读示意）</label>
+              <input value="%APPDATA%\XFAiChatAgent\data.db" readonly />
+            </div>
+            <div class="callout ok">API Key 使用本机加密存储（M-KeyVault）。不会上传到自有云。</div>
+            <div class="field">
+              <label>应用解锁密码 <span class="tag-later">P1</span></label>
+              <input type="password" placeholder="本期可后置；示意输入框" />
+            </div>
+            <div class="callout warn">对外局域网 API（S4）进 P1：启用时必须鉴权，禁止裸奔端口。</div>
+          </section>
+
+          <section class="ms-step">
+            <h2>快捷键（节选）</h2>
+            <table class="data">
+              <thead><tr><th>#</th><th>动作</th><th>快捷键</th></tr></thead>
+              <tbody>
+                <tr><td class="num">1</td><td>发送消息</td><td><code>Enter</code></td></tr>
+                <tr><td class="num">2</td><td>新建会话</td><td><code>Ctrl+N</code></td></tr>
+                <tr><td class="num">3</td><td>搜索会话</td><td><code>Ctrl+K</code></td></tr>
+                <tr><td class="num">4</td><td>停止生成</td><td><code>Esc</code></td></tr>
+                <tr><td class="num">5</td><td>切换语言</td><td><code>Ctrl+Shift+L</code></td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="ms-step">
+            <h2>关于</h2>
+            <p style="margin:0;color:var(--text-secondary)">XFAiChatAgent · 视觉 mock 0.1 · Tauri 2 + React + TS · SQLite</p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
